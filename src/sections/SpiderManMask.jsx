@@ -5,6 +5,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "react-responsive";
 import { BackgroundBeams } from "./../components/BackgroundBeams";
 import SparkParticles from "./../components/SparkParticles";
+import HeroTextOverlay from "../components/HeroTextOverlay";
 
 import spiderBg from "../images/spider-bg-v3.jpg";
 
@@ -190,6 +191,9 @@ const SpiderManMask = ({
         <SparkParticles />
       </div>
 
+      {/* Hero Name & Title Text */}
+      <HeroTextOverlay isMobile={isMobile} />
+
       <div
         ref={containerRef}
         className="relative w-full max-w-[950px] h-[550px] md:h-[700px] !cursor-pointer z-10"
@@ -225,6 +229,7 @@ const SpiderManMask = ({
           <Canvas
             gl={{ alpha: true }}
             camera={{ position: [0, 0, -12], fov: 22, near: 0.1, far: 50 }}
+            dpr={isMobile ? 1 : [1, 2]}
           >
             <Suspense fallback={null}>
               <ambientLight intensity={1} />
@@ -256,9 +261,10 @@ const SpiderManMask = ({
           }}
         >
           <Canvas
-            shadows
+            shadows={!isMobile}
             transparent
             camera={{ position: [0, 0, -12], fov: 22, near: 0.1, far: 50 }}
+            dpr={isMobile ? 1 : [1, 2]}
             style={{
               pointerEvents: isHovered ? "auto" : "none",
               touchAction: "none",

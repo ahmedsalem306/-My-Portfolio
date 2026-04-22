@@ -6,7 +6,8 @@ const SparkParticles = () => {
 
   useEffect(() => {
     // Generate sparks with random properties only on the client side
-    const generatedSparks = Array.from({ length: 60 }).map((_, i) => {
+    const isMobile = window.innerWidth < 853;
+    const generatedSparks = Array.from({ length: isMobile ? 20 : 60 }).map((_, i) => {
       const size = Math.random() * 3 + 1; // 1px to 4px
       return {
         id: i,
@@ -35,8 +36,8 @@ const SparkParticles = () => {
             width: `${spark.size}px`,
             height: `${spark.size}px`,
             backgroundColor: "#ff3333",
-            filter: "blur(1px)",
-            boxShadow: `0 0 ${spark.size * 3}px ${spark.size}px rgba(255, 0, 0, 0.6)`,
+            filter: window.innerWidth < 853 ? "none" : "blur(1px)",
+            boxShadow: window.innerWidth < 853 ? "none" : `0 0 ${spark.size * 3}px ${spark.size}px rgba(255, 0, 0, 0.6)`,
           }}
           initial={{ y: 0, x: 0, opacity: 0 }}
           animate={{

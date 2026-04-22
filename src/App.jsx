@@ -24,7 +24,7 @@ const App = () => {
   return (
     <ReactLenis
       root
-      options={{ lerp: 0.05, duration: 1.5, smoothTouch: true }}
+      options={{ lerp: 0.05, duration: 1.5, smoothTouch: false }}
       className="relative w-screen min-h-screen overflow-x-hidden"
     >
       {!isReady && (
